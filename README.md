@@ -1,21 +1,58 @@
-# CoBrowser for Linux
+# CoBrowser v1.1.0 installer
 
-[Download the latest version](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/latest) from GitHub Releases. Choose the **cobrowser-linux** archive and its matching SHA-256 file. GitHub's automatic source archives contain distribution metadata only.
+Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Internet access and a working trust store are required. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
-## Installation
+### Linux
 
-The initial package targets a dedicated Debian or Ubuntu server, systemd 252+, ASP.NET Core 10, PostgreSQL 16, Redis and Nginx. It is configured for the Ascentic Technologies hostname and network. Review the included README and installer before using it on any host. No Docker or Azure subscription is required.
+Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
-Download both assets into the same directory, then verify and extract them.
-
-```sh
-sha256sum -c cobrowser-linux-v1.0.0.tar.gz.sha256
-tar -xzf cobrowser-linux-v1.0.0.tar.gz
-cd cobrowser-linux-v1.0.0
-sha256sum -c SHA256SUMS --quiet
-less README.md
+```bash
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.0/install.sh)"
 ```
 
-## Versioning
+### macOS
 
-Matching vMAJOR.MINOR.PATCH tags identify the source and distribution. Each version has its own release record and checksum. The SDK compatibility URL is versioned separately.
+Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
+
+```bash
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.0/install.sh)"
+```
+
+### Windows
+
+Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
+
+```powershell
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.0/install.ps1)
+```
+
+### First installation
+
+1. Choose **Fresh**. Review package changes. The installer checks for the ASP.NET Core 10 runtime, PostgreSQL tools, Redis or Valkey and OpenSSL. It uses apt, dnf or Homebrew and Microsoft runtime downloads. OS package installation can start default services. Check the host afterwards. The app runs its own PostgreSQL and cache on loopback ports 15493 and 16493.
+2. Enter the DNS name, local bind address and HTTPS port. The defaults are cobrowser.ascentictechnologies.com, 192.168.1.15 and 443. The app terminates TLS directly. No Docker or Nginx is required. Use an unused port. Keep the public name and port stable for integrations. Configure DNS and public routing separately.
+3. Supply the host paths to a trusted certificate chain and matching unencrypted PEM key. Setup copies them into protected storage. Use TEST for a temporary 30-day certificate for internal checks only. Public browsers may reject it. Use **Certificate** to replace it and after renewals.
+4. Enter the Platform Admin email and confirm a unique password of 15–256 characters. Supply optional SMTP settings for STARTTLS or implicit TLS. Confirm the install. The manager initializes storage, runs migrations, starts services and checks HTTPS, dependencies and the stable SDK. It prints links and saves a report without passwords. The report lists the installer email, which may differ after an account change.
+5. Visit the Platform Admin URL. Send a test and verify inbox receipt in Email settings. SMTP settings saved in the UI take precedence. Use My account for email changes. Test the public domain from an external device. Verify backups and ownership before using **Registration** to open onboarding. Live billing is disabled.
+
+### Maintenance
+
+Run `sudo bash /opt/cobrowser-managed/manage` on Linux or WSL, or `bash ~/.cobrowser/manage` on macOS. Rerunning the launcher also works. A named action such as `status` can be passed to the local manager.
+
+| Action | Effect |
+| --- | --- |
+| Fresh | Creates a new installation. Refuses existing saved state. |
+| Resume | Reuses saved configuration and database. Before settings are saved, choose Fresh again. |
+| Update | Checks the latest stable release, prompts before upgrade, backs up an active managed installation and verifies the new package before stopping. |
+| Repair | Downloads and reinstalls the current managed version, preserving state. |
+| Status | Prints the report and checks HTTPS readiness and SDK bytes. |
+| Backup | Saves a database dump, installation state and TLS material in a private backup directory. |
+| Restart / Stop | Restarts the stack or stops it until restart or the next boot or login. |
+| Admin | Replaces the single admin account and restarts the stack. Use only for recovery. |
+| SMTP / Certificate / Registration | Updates installation settings and restarts services. |
+| Uninstall | Requires typing UNINSTALL. Removes the service and application releases. Keeps data, manager, account, packages, secrets and backups for Resume. |
+
+Protect state.json, runtime.json, keys, backups and data. The local state includes service passwords. Keep encrypted copies off the server. Backups are logical dumps for recovery by an administrator. Test restoration on an isolated host. There is no automatic database downgrade or rollback. Maintenance interrupts sessions. Use the same PostgreSQL major version during upgrades.
+
+### Validation scope
+
+Local checks exercised isolated macOS processes with a test certificate, PostgreSQL, Redis and ASP.NET Core. Desktop startup, platform package managers, Windows WSL provisioning, a real upgrade between distinct managed releases and external networking need host-specific validation. This is a single-host deployment. No support is claimed for mobile OSes, native Windows hosting, unsupported Unix variants or 32-bit systems.
