@@ -1,13 +1,13 @@
-# CoBrowser v1.1.1 installer
+# CoBrowser v1.1.2 installer
 
-Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Internet access and a working trust store are required. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
+Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Online setup requires internet access and a working trust store. See Offline installation below for disconnected hosts. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
 ### Linux
 
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.1/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.2/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.1/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.2/install.sh)"
 ```
 
 ### Windows
@@ -23,8 +23,27 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.1/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.2/install.ps1)
 ```
+
+### Offline installation
+
+Download [cobrowser-offline-v1.1.2.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.2/cobrowser-offline-v1.1.2.sh)
+and SHA256SUMS on a connected machine. Compare the file digest with the release
+before running it. Transfer the script to the target host. The application and
+manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
+pgcrypto and client tools, Redis or Valkey, OpenSSL and TLS files beforehand.
+Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
+already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
+
+```bash
+bash cobrowser-offline-v1.1.2.sh verify
+sudo bash cobrowser-offline-v1.1.2.sh fresh
+```
+
+Omit sudo on macOS. Use `update` for an active installation. Run the offline
+script again for offline repair or resume. The installed management command
+uses GitHub for downloads. External email and payment services still require connectivity.
 
 ### First installation
 
@@ -64,3 +83,4 @@ Protect state.json, runtime.json, keys, backups and data. The local state includ
 ### Validation scope
 
 Local checks exercised isolated macOS processes with a test certificate, PostgreSQL, Redis, ASP.NET Core and shared Nginx. Tests checked the other site during and after installation, certificate detection, conflicting host rejection, login and SDK delivery. Desktop startup, platform package managers, Windows WSL provisioning, a real upgrade between distinct managed releases and external networking need host-specific validation. This is a single-host deployment. No support is claimed for mobile OSes, native Windows hosting, unsupported Unix variants or 32-bit systems.
+
