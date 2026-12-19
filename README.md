@@ -1,4 +1,4 @@
-# CoBrowser v1.1.0 installer
+# CoBrowser v1.1.1 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Internet access and a working trust store are required. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.1/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.1/install.sh)"
 ```
 
 ### Windows
@@ -23,16 +23,24 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.1.1/install.ps1)
 ```
 
 ### First installation
 
 1. Choose **Fresh**. Review package changes. The installer checks for the ASP.NET Core 10 runtime, PostgreSQL tools, Redis or Valkey and OpenSSL. It uses apt, dnf or Homebrew and Microsoft runtime downloads. OS package installation can start default services. Check the host afterwards. The app runs its own PostgreSQL and cache on loopback ports 15493 and 16493.
-2. Enter the DNS name, local bind address and HTTPS port. The defaults are cobrowser.ascentictechnologies.com, 192.168.1.15 and 443. The app terminates TLS directly. No Docker or Nginx is required. Use an unused port. Keep the public name and port stable for integrations. Configure DNS and public routing separately.
-3. Supply the host paths to a trusted certificate chain and matching unencrypted PEM key. Setup copies them into protected storage. Use TEST for a temporary 30-day certificate for internal checks only. Public browsers may reject it. Use **Certificate** to replace it and after renewals.
+2. Enter the DNS name, local bind address and HTTPS port. The defaults are cobrowser.ascentictechnologies.com, 192.168.1.15 and 443. On Linux, choose the existing Nginx listener when offered. Otherwise the app terminates TLS directly on an unused port. No Docker is required. Keep the public name and port stable for integrations. Configure DNS and public routing separately.
+3. For direct HTTPS, supply the host paths to a trusted certificate chain and matching unencrypted PEM key. Setup copies them into protected storage. Use TEST for a temporary 30-day certificate for internal checks only. Public browsers may reject it. Use **Certificate** to replace it and after renewals.
 4. Enter the Platform Admin email and confirm a unique password of 15–256 characters. Supply optional SMTP settings for STARTTLS or implicit TLS. Confirm the install. The manager initializes storage, runs migrations, starts services and checks HTTPS, dependencies and the stable SDK. It prints links and saves a report without passwords. The report lists the installer email, which may differ after an account change.
 5. Visit the Platform Admin URL. Send a test and verify inbox receipt in Email settings. SMTP settings saved in the UI take precedence. Use My account for email changes. Test the public domain from an external device. Verify backups and ownership before using **Registration** to open onboarding. Live billing is disabled.
+
+### Shared Nginx on Linux
+
+For the Ascentic server keep port 443, accept **Use existing Nginx for HTTPS** and use the free private loopback port 15291. The existing Nginx service keeps its TLS listener. The installer reads the active configuration, checks hostname, expiration and key pairing, and references the matching certificate directly. If necessary, supply absolute PEM paths. Renew certificates through the existing Nginx process. Back them up separately.
+
+CoBrowser binds only to 127.0.0.1 in this mode. Its HTTPS URL and /sdk/v1/session.js stay fixed. A separate zz-cobrowser-managed.conf routes only the new hostname, including WebSockets. The installer checks configuration before reload and reverts its file on activation failure. It refuses to overwrite another exact host or a manually edited managed site. Standard systemd nginx.service, an existing SSL listener and an active sites-enabled/* or conf.d/*.conf include are required. Custom listener layouts may require manual setup. Review other virtual hosts after reload.
+
+If v1.1.0 stopped at the port prompt before saving state, run the new launcher and choose Fresh. After settings are saved, use Resume. An active direct installation retains its current hosting mode during Update.
 
 ### Maintenance
 
@@ -55,4 +63,4 @@ Protect state.json, runtime.json, keys, backups and data. The local state includ
 
 ### Validation scope
 
-Local checks exercised isolated macOS processes with a test certificate, PostgreSQL, Redis and ASP.NET Core. Desktop startup, platform package managers, Windows WSL provisioning, a real upgrade between distinct managed releases and external networking need host-specific validation. This is a single-host deployment. No support is claimed for mobile OSes, native Windows hosting, unsupported Unix variants or 32-bit systems.
+Local checks exercised isolated macOS processes with a test certificate, PostgreSQL, Redis, ASP.NET Core and shared Nginx. Tests checked the other site during and after installation, certificate detection, conflicting host rejection, login and SDK delivery. Desktop startup, platform package managers, Windows WSL provisioning, a real upgrade between distinct managed releases and external networking need host-specific validation. This is a single-host deployment. No support is claimed for mobile OSes, native Windows hosting, unsupported Unix variants or 32-bit systems.
