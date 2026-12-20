@@ -1,4 +1,4 @@
-# CoBrowser v1.10.0 installer
+# CoBrowser v1.11.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Online setup requires internet access and a working trust store. See Offline installation for disconnected hosts. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.10.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.11.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.10.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.11.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.10.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.11.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.10.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.10.0/cobrowser-offline-v1.10.0.sh)
+Download [cobrowser-offline-v1.11.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.11.0/cobrowser-offline-v1.11.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.10.0.sh verify
-sudo bash cobrowser-offline-v1.10.0.sh fresh
+bash cobrowser-offline-v1.11.0.sh verify
+sudo bash cobrowser-offline-v1.11.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -208,6 +208,18 @@ Set up **Email settings** before opening signups. New verification and invitatio
 emails include a tenant ID and a single-use link valid for 24 hours. Recipients
 follow the link and submit their password. Opening the URL alone never redeems it.
 
+### SAML single sign-on
+
+Business and Enterprise include SSO by default. Platform Admin can change this feature in Plans. SSO is inactive until the organization owner registers an identity provider. It applies to team access only.
+
+1. Sign in as the organization owner and open **Organization admin → Single sign-on**. Copy the metadata URL (also the entity ID) and assertion consumer service (ACS) URL from this screen. Each organization has its own URLs.
+2. In your identity provider, register a SAML 2.0 service provider using this metadata or enter the entity ID and ACS URL exactly. Accept unsigned HTTP-Redirect authentication requests. Return HTTP-POST responses with the request ID, exact destination, issuer and RelayState. Use an unencrypted, individually signed RSA-SHA256 assertion with SHA-256 digest, bearer subject confirmation, matching recipient and InResponseTo, audience, expiry, AuthnStatement and emailAddress NameID. Signing the response alone is insufficient.
+3. In CoBrowser enter the exact identity provider entity ID, HTTPS redirect URL without query or fragment, and current PEM public X.509 signing certificate with an RSA key of at least 2048 bits. Keep your private key with your identity provider. The configured provider can authenticate any existing member of the organization, including owners.
+4. Save with **Require SSO** unchecked. In a private window enter your tenant ID, select **Sign in with SSO** and complete authentication in the same browser within five minutes. Branded sign-in links already contain the tenant ID. Users must have accepted their invitation and have an enabled account with the same verified email address. Roles come from CoBrowser membership.
+5. After testing, optionally require SSO for non-owner members. Owners keep password access for recovery. If the subscription loses SSO while enforcement is selected, the owner can disable SSO to restore password access. Editing or disabling the provider revokes non-owner refresh tokens. Existing access tokens expire within five minutes.
+
+One provider and one certificate are supported per organization. Replace the certificate before expiry and retest. SSO sessions last up to eight hours. Sign-out ends the CoBrowser session locally. Provider-initiated login, single logout, encrypted assertions, automatic provisioning and OpenID Connect are outside this release. No external provider credentials ship with the installer.
+
 ### Multiple participants
 
 Business and Enterprise include multiple participants by default. Platform Admin can change the feature in Plans. The organization needs an enabled member account and seat for every teammate. The group shares one customer session and one concurrent session slot.
@@ -222,9 +234,9 @@ Use the latest web SDK on customer sites. Reload already open pages after deploy
 
 ### Native mobile apps
 
-In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.10.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.10.0). Verify each file against SHA256SUMS. Both SDKs connect to https://cobrowser.ascentictechnologies.com. They are distributed separately from the offline server installer.
+In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.11.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.11.0). Verify each file against SHA256SUMS. Both SDKs connect to https://cobrowser.ascentictechnologies.com. They are distributed separately from the offline server installer.
 
-**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.10.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
+**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.11.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
 
 ```kotlin
 val session = CoBrowser.start(this, rootView, "YOUR_APP_KEY")
