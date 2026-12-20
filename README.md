@@ -1,4 +1,4 @@
-# CoBrowser v1.3.0 installer
+# CoBrowser v1.4.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Online setup requires internet access and a working trust store. See Offline installation for disconnected hosts. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.3.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.4.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.3.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.4.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.3.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.4.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.3.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.3.0/cobrowser-offline-v1.3.0.sh)
+Download [cobrowser-offline-v1.4.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.4.0/cobrowser-offline-v1.4.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.3.0.sh verify
-sudo bash cobrowser-offline-v1.3.0.sh fresh
+bash cobrowser-offline-v1.4.0.sh verify
+sudo bash cobrowser-offline-v1.4.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -125,6 +125,14 @@ Billing. This ends the trial. In **Organizations → Assign plan**, Platform Adm
 can assign a plan immediately without collecting payment. Enter the last UTC
 day of access for paid tiers. Free has no expiry. Accounts linked to Stripe must
 use Stripe subscription management. Stripe remains test-only.
+
+### Session reports
+
+Organization owners and admins open **Analytics**. Standard shows current UTC month usage. Professional and Business also include 7, 30 and 90 day reports. Enterprise adds inclusive custom periods up to 366 days and column selection. Adjust these defaults in **Plans & pricing → Edit → Session analytics**. Free starts without analytics. The v1.4.0 migration preserves disabled analytics and legacy plan settings.
+
+Filter by agent or site origin and group by day, agent or origin. CSV and JSON contain the filtered totals, previous period totals and current breakdown. Protect downloads as staff data. CSV prefixes potentially executable text with an apostrophe. Reports use session creation dates, including requests that never reached consent. Billing counts by consent date. The preceding period has the same number of calendar days and may include more hours if today is selected. Shared duration includes reconnect time. A missing average means no qualifying sessions.
+
+Choose a shorter range if the current and previous periods together exceed 20,000 day, agent and origin combinations. Reports use retained sessions only.
 
 ### Plans and email links
 
