@@ -1,4 +1,4 @@
-# CoBrowser v1.7.0 installer
+# CoBrowser v1.8.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Online setup requires internet access and a working trust store. See Offline installation for disconnected hosts. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.7.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.8.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.7.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.8.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.7.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.8.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.7.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.7.0/cobrowser-offline-v1.7.0.sh)
+Download [cobrowser-offline-v1.8.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.8.0/cobrowser-offline-v1.8.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.7.0.sh verify
-sudo bash cobrowser-offline-v1.7.0.sh fresh
+bash cobrowser-offline-v1.8.0.sh verify
+sudo bash cobrowser-offline-v1.8.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -125,6 +125,16 @@ Billing. This ends the trial. In **Organizations → Assign plan**, Platform Adm
 can assign a plan immediately without collecting payment. Enter the last UTC
 day of access for paid tiers. Free has no expiry. Accounts linked to Stripe must
 use Stripe subscription management. Stripe remains test-only.
+
+### Custom branding and white labelling
+
+Open **Platform Admin → Plans & pricing → Edit → Branding access**. Professional starts with custom branding and visible CoBrowser attribution. Business and Enterprise also allow the organization to remove the attribution. Free and Standard keep the default appearance. No logo or organization name is published automatically.
+
+Under **Organization admin → Branding**, enter the public display name, support button text and brand color. Optional PNG logos can be up to 1 MiB and 2048 × 2048 pixels. The editor fits the image into a 96 × 96 square and limits the published PNG to 32 KiB. Preview the result, optionally select **Hide CoBrowser attribution**, then choose **Publish branding**. Copy the branded sign-in link for team members. It uses the existing installation domain with the workspace ID prefilled. This ID and all branding fields are public. Never put secrets in these fields.
+
+The widget loads the theme with the site key on page load. On verified sites, published settings override the snippet color and label. Reload open pages to refresh them. Existing installations using the fixed SDK URL need no tag changes. Pinned or self-hosted older SDKs need updating. If branding is unavailable the snippet settings remain usable. A restrictive image policy may block inline PNG logos. Consent and masking are unchanged.
+
+The branded sign-in page, team workspace, customer viewer header, team invitations and tenant ID reminders use the organization identity. **Restore defaults** deletes the saved theme. A downgrade suspends unsupported settings and restores attribution as appropriate. Saved settings can reappear after upgrading. The shared product login, platform administration, initial signup, mail sender address, technical identifiers, SDK URL and API domain remain platform-managed. No custom DNS, certificates or sender domains are provisioned.
 
 ### CRM, REST API and webhooks
 
