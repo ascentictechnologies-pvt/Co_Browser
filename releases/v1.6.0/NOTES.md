@@ -1,0 +1,5 @@
+CoBrowser v1.6.0 adds masked session recording. An agent can request recording during a live share. Customer approval starts a new snapshot and resets calls, control and drawings. Both participants can stop recording. Calls and chat are excluded. The Recordings library lets organization admins replay or delete clips.
+
+The migration sets 30 days for Professional, 90 for Business and 365 for Enterprise. Change retention in Plans & pricing. A zero value disables recording. Check site masking, database capacity and backup retention before use. Each clip is limited to 16 MiB or 20,000 chunks. Refresh both browsers after upgrading.
+
+Existing managed Linux servers can run `sudo bash /opt/cobrowser-managed/manage update`. For offline upgrades compare cobrowser-offline-v1.6.0.sh against SHA256SUMS, run `bash cobrowser-offline-v1.6.0.sh verify` and then `sudo bash cobrowser-offline-v1.6.0.sh update`. Use fresh for new installations. Omit sudo on macOS. Windows requires provisioned WSL 2. Install the host prerequisites from the README before disconnecting.
