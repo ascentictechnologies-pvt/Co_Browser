@@ -1,4 +1,4 @@
-# CoBrowser v1.6.0 installer
+# CoBrowser v1.7.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Online setup requires internet access and a working trust store. See Offline installation for disconnected hosts. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.6.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.7.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.6.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.7.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.6.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.7.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.6.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.6.0/cobrowser-offline-v1.6.0.sh)
+Download [cobrowser-offline-v1.7.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.7.0/cobrowser-offline-v1.7.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.6.0.sh verify
-sudo bash cobrowser-offline-v1.6.0.sh fresh
+bash cobrowser-offline-v1.7.0.sh verify
+sudo bash cobrowser-offline-v1.7.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -125,6 +125,36 @@ Billing. This ends the trial. In **Organizations → Assign plan**, Platform Adm
 can assign a plan immediately without collecting payment. Enter the last UTC
 day of access for paid tiers. Free has no expiry. Accounts linked to Stripe must
 use Stripe subscription management. Stripe remains test-only.
+
+### CRM, REST API and webhooks
+
+Owners and authorized organization admins open **Integrations**. Platform Admin can enable each feature separately under **Plans & pricing**. Professional, Business and Enterprise start with all three. Saving or disconnecting a provider clears its queue and delivery history. Already dispatched requests may still arrive. Access requires an active subscription.
+
+**CRM notes**
+
+Save a HubSpot private app access token with permission to create notes on contacts, or a Pipedrive company subdomain and API token with permission to add notes to people. For example, enter `acme` for `acme.pipedrive.com`. Saving stores credentials encrypted with a key derived from the deployment mail key. Protect that key and database backups. Credentials are checked by the vendor on delivery. Select a completed share and confirm the numeric contact or person ID. The note includes the session ID and UTC start and end of sharing. Verify the recipient before sending. Use the delivery list to check results.
+
+**Server REST API**
+
+Create a key and copy it once into your server secret store. Rotation or disconnection invalidates the old key. There is one active key per organization. Never use it in a browser snippet. For a shell with COBROWSER_KEY already set, run
+
+```bash
+curl --fail --silent --show-error -H "X-CoBrowser-Key: $COBROWSER_KEY" https://cobrowser.ascentictechnologies.com/v1/external/sessions
+```
+
+| GET path | JSON result |
+| --- | --- |
+| `/v1/external/sessions?offset=0` | Up to 50 consented sessions, newest requests first. Increase offset by 50 to continue. |
+| `/v1/external/sessions/{id}` | One object containing id, siteId, consentedAt, endedAt and state. Active sessions have null endedAt. |
+| `/v1/external/usage` | Current UTC month start (from), consented count and concurrent reservations. |
+
+Responses use 401 for missing or invalid keys, 403 for disabled access, 404 for unavailable sessions and 429 above 120 authenticated requests per organization per UTC minute.
+
+**Webhook receiver**
+
+Register one HTTPS endpoint on port 443 with public IPv4 DNS, no redirects, query string or embedded credentials. Store the signing secret shown once. A completed share queues a JSON POST containing `id`, `type` (`session.ended`) and `session` with sessionId, siteId, consentedAt and endedAt. No recordings, page content, customer secrets or chat are included. The X-CoBrowser-Event header contains the event ID.
+
+Before processing, check X-CoBrowser-Timestamp (Unix seconds) within five minutes of your clock. Compute HMAC-SHA256 using the displayed secret as UTF-8 text over the timestamp, a literal period and the raw request body. Compare X-CoBrowser-Signature with `v1=` plus the lowercase hex digest using a constant-time comparison. Deduplicate by event ID. Return a 2xx response promptly after durable acceptance. Requests time out after eight seconds. Webhook network failures, HTTP 408, 429 and 5xx retry up to five total attempts with increasing delays. CRM retries automatically only on 429. Check unconfirmed notes before manually retrying. The console shows the latest 25 deliveries.
 
 ### Session recording and retention
 
