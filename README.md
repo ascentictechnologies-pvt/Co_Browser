@@ -1,4 +1,4 @@
-# CoBrowser v1.12.0 installer
+# CoBrowser v1.13.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Online setup requires internet access and a working trust store. See Offline installation for disconnected hosts. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.12.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.13.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.12.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.13.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.12.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.13.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.12.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.12.0/cobrowser-offline-v1.12.0.sh)
+Download [cobrowser-offline-v1.13.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.13.0/cobrowser-offline-v1.13.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.12.0.sh verify
-sudo bash cobrowser-offline-v1.12.0.sh fresh
+bash cobrowser-offline-v1.13.0.sh verify
+sudo bash cobrowser-offline-v1.13.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -208,6 +208,25 @@ Set up **Email settings** before opening signups. New verification and invitatio
 emails include a tenant ID and a single-use link valid for 24 hours. Recipients
 follow the link and submit their password. Opening the URL alone never redeems it.
 
+### Dedicated support and SLAs
+
+Enterprise includes dedicated support by default. Platform Admin can enable or disable it on other plans in **Plans & pricing**. Setting up support does not hire or notify a support team. Assign staff and agree targets with each organization before promising coverage.
+
+1. In **Platform Admin → Support & SLAs**, select an organization and open **Support contact and SLA targets**. Enter a contact name, email and two targets per priority in minutes. Save the SLA. The contact email is a manual email link. Tickets and replies are managed in the application.
+2. Active eligible organization owners and administrators open **Organization admin → Dedicated support** to see the contact, submit a ticket, reply or escalate. Omit passwords, payment data and personal customer information. Ticket text is visible to authorized organization administrators and Platform Admin.
+3. Platform Admin can filter the queue, select a ticket, change its assignee, reply, escalate or resolve with a message. Assignment records a name and grants no access. Resolved tickets retain their history. Open a new ticket for follow-up. When entitlement ends, Platform Admin retains access to the existing cases.
+
+| Priority | First response | Resolution |
+| --- | --- | --- |
+| P1 Critical | 15 minutes | 4 hours |
+| P2 High | 1 hour | 8 hours |
+| P3 Normal | 4 hours | 24 hours |
+| P4 Low | 8 hours | 72 hours |
+
+These are editable starting values. Each ticket keeps its original deadlines, measured continuously from creation including weekends and holidays. Only a Platform Admin reply or resolution counts as the first response. Resolution must be at least the first response target and at most 30 days. An open ticket escalates when requested or when either target is missed. The queue recalculates on each read and refreshes every 15 seconds while in use. Missed targets remain in all-time totals after resolution. Dates display in the viewer’s local time.
+
+The desk does not send automated email or pager alerts, apply service credits, measure uptime or enforce contractual service guarantees.
+
 ### Dedicated deployments
 
 Use a new server for each organization. The private-cloud profile runs on an existing private VM in your cloud network. The on-premises profile runs on your own server and uses offline release files for subsequent upgrades, repairs and resumes. Both use the same single-host service, local PostgreSQL and Redis, and direct TLS or an existing NGINX virtual host. They require no Docker, cloud account credentials or cloud provisioning. An ordinary **update** retains the current deployment type. A shared server cannot be converted into a dedicated installation in place.
@@ -220,7 +239,7 @@ Use a new server for each organization. The private-cloud profile runs on an exi
 
 **Private cloud**
 
-Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.12.0/install.sh), verify its checksum and run this on the provisioned VM.
+Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.13.0/install.sh), verify its checksum and run this on the provisioned VM.
 
 ```bash
 sudo bash install.sh private-cloud
@@ -231,8 +250,8 @@ sudo bash install.sh private-cloud
 Transfer the offline installer and checksums to the server after installing prerequisites. Use the same file with `private-cloud` for a disconnected VM.
 
 ```bash
-bash cobrowser-offline-v1.12.0.sh verify
-sudo bash cobrowser-offline-v1.12.0.sh on-premises
+bash cobrowser-offline-v1.13.0.sh verify
+sudo bash cobrowser-offline-v1.13.0.sh on-premises
 ```
 
 **Activate and verify**
@@ -271,9 +290,9 @@ Use the latest web SDK on customer sites. Reload already open pages after deploy
 
 ### Native mobile apps
 
-In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.12.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.12.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
+In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.13.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.13.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
 
-**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.12.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
+**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.13.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
 
 ```kotlin
 val session = CoBrowser.start(this, rootView, "YOUR_APP_KEY")
