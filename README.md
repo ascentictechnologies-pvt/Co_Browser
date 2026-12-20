@@ -1,4 +1,4 @@
-# CoBrowser v1.2.0 installer
+# CoBrowser v1.3.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Online setup requires internet access and a working trust store. See Offline installation for disconnected hosts. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.2.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.3.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.2.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.3.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.2.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.3.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.2.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.2.0/cobrowser-offline-v1.2.0.sh)
+Download [cobrowser-offline-v1.3.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.3.0/cobrowser-offline-v1.3.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.2.0.sh verify
-sudo bash cobrowser-offline-v1.2.0.sh fresh
+bash cobrowser-offline-v1.3.0.sh verify
+sudo bash cobrowser-offline-v1.3.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -84,6 +84,20 @@ Protect state.json, runtime.json, keys, backups and data. The local state includ
 
 Local checks exercised isolated macOS processes with a test certificate, PostgreSQL, Redis, ASP.NET Core and shared Nginx. Tests checked the other site during and after installation, certificate detection, conflicting host rejection, login and SDK delivery. Desktop startup, platform package managers, Windows WSL provisioning, a real upgrade between distinct managed releases and external networking need host-specific validation. This is a single-host deployment. No support is claimed for mobile OSes, native Windows hosting, unsupported Unix variants or 32-bit systems.
 
+### Shared drawing
+
+After customer consent, either participant can select **Draw** on plans with annotations enabled.
+Choose a pen, highlighter, arrow, rectangle or ellipse. Pick a color and stroke width,
+then drag on public content. Use **Done** or Escape to exit drawing. **Undo** and
+**Redo** affect your own marks. **Clear drawings** removes both participants’ marks.
+Starting a drawing as the customer revokes active remote control. Grant control
+again only when ready. End sharing remains available while drawing.
+
+Drawings are transient. The most recent 64 marks remain during the current stream.
+Reconnection, resync, navigation to another document or ending the session clears
+the overlay. Reload both pages after upgrading to load the updated console and SDK.
+No integration URL change is needed for the managed SDK.
+
 ### Phase 16 subscription controls
 
 | Plan | Monthly sessions | Seats | Concurrent | Audit access |
@@ -95,7 +109,7 @@ Local checks exercised isolated macOS processes with a test certificate, Postgre
 | Enterprise | Unlimited | 100 | 40 | Full |
 
 Paid prices start unset. Website sharing, explicit consent and masking are mandatory.
-Cursor sharing and chat start enabled. Standard and higher include highlighting,
+Cursor sharing and chat start enabled. Standard and higher include shared drawing, highlighting,
 laser guidance, remote control, form assistance and basic session analytics.
 Professional and higher include delegated roles. Future capabilities listed as
 coming soon cannot be enabled. Audit access never disables event collection.
@@ -104,8 +118,7 @@ coming soon cannot be enabled. Audit access never disables event collection.
 A blank monthly quota means unlimited. Count each session on first consent within
 the UTC calendar month. Requests, declines and reconnections do not add usage.
 Changing plans preserves usage. Earlier consents in the same month count. Existing
-subscriptions retain their plan names, limits and tools. Before upgrading, check
-that custom plan names do not conflict with the five new names.
+subscriptions retain their plan names, limits and tools. When upgrading from a version before v1.2.0, check that custom plan names do not conflict with the five new names.
 
 New workspaces begin with the existing trial. An owner can choose Free under
 Billing. This ends the trial. In **Organizations → Assign plan**, Platform Admin
