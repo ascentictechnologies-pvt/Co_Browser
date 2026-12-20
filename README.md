@@ -1,4 +1,4 @@
-# CoBrowser v1.11.0 installer
+# CoBrowser v1.12.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Online setup requires internet access and a working trust store. See Offline installation for disconnected hosts. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.11.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.12.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.11.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.12.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.11.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.12.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.11.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.11.0/cobrowser-offline-v1.11.0.sh)
+Download [cobrowser-offline-v1.12.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.12.0/cobrowser-offline-v1.12.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.11.0.sh verify
-sudo bash cobrowser-offline-v1.11.0.sh fresh
+bash cobrowser-offline-v1.12.0.sh verify
+sudo bash cobrowser-offline-v1.12.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -208,6 +208,43 @@ Set up **Email settings** before opening signups. New verification and invitatio
 emails include a tenant ID and a single-use link valid for 24 hours. Recipients
 follow the link and submit their password. Opening the URL alone never redeems it.
 
+### Dedicated deployments
+
+Use a new server for each organization. The private-cloud profile runs on an existing private VM in your cloud network. The on-premises profile runs on your own server and uses offline release files for subsequent upgrades, repairs and resumes. Both use the same single-host service, local PostgreSQL and Redis, and direct TLS or an existing NGINX virtual host. They require no Docker, cloud account credentials or cloud provisioning. An ordinary **update** retains the current deployment type. A shared server cannot be converted into a dedicated installation in place.
+
+**Prepare the network**
+
+1. Assign a stable private IPv4 address, an internal DNS name and a matching trusted certificate and key. Resolve the name to this server from all clients. Allow inbound HTTPS from the VPN or LAN in the VM security group or host firewall. Keep database, cache and backend ports private. Use an internal SMTP relay with trusted TLS for verification and invitations.
+2. List allowed client networks as comma-separated IPv4 CIDRs within 10.0.0.0/8, 172.16.0.0/12 or 192.168.0.0/16. For example, use `10.40.2.0/24,192.168.50.8/32`. The server address and 127.0.0.1 are also allowed for local probes. The policy covers console, SDK, API and WebSocket upgrades. A proxy or NAT in front of the host changes the visible client IP. Restrict access upstream as well. The installer does not change firewall rules.
+3. Use a dedicated host with systemd on Linux. Reserve the internal ports described above. Supply the initial organization owner email separately from the Platform Admin credentials. Treat the installation state and backups as secrets.
+
+**Private cloud**
+
+Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.12.0/install.sh), verify its checksum and run this on the provisioned VM.
+
+```bash
+sudo bash install.sh private-cloud
+```
+
+**On-premises**
+
+Transfer the offline installer and checksums to the server after installing prerequisites. Use the same file with `private-cloud` for a disconnected VM.
+
+```bash
+bash cobrowser-offline-v1.12.0.sh verify
+sudo bash cobrowser-offline-v1.12.0.sh on-premises
+```
+
+**Activate and verify**
+
+- Run `sudo bash /opt/cobrowser-managed/manage status`. In Platform Admin, review Launch readiness and verify SMTP delivery. Use `manage registration` with the same full path to open enrollment, then create the workspace with the reserved owner email and verify it through email. Close enrollment afterwards. Only the original organization can register.
+- In Platform Admin assign an active Enterprise subscription with an appropriate expiry. Enterprise includes both dedicated deployment features by default. The corresponding feature must be enabled for customer sessions. Registration alone does not grant Enterprise access.
+- Generate a web snippet from Sites & masking. It uses the dedicated HTTPS origin and /sdk/v1/session.js. For native apps use the exact code from Mobile SDKs, including the fixed HTTPS origin argument. Use trusted internal certificates on every client. A customer outside the allowed networks will not reach the SDK.
+- Confirm an allowed client can open the console and a disallowed client cannot. Use `sudo bash /opt/cobrowser-managed/manage networks` to replace the list and restart. Schedule a maintenance window for any restart. Back up before upgrades, store an encrypted copy off-host and periodically rehearse restoration.
+- Keep the matching offline file for repair or resume. Verify each new release and use its offline installer with `update`. On-premises maintenance does not query GitHub for updates. Offline installation covers the application archive. SMTP, identity providers, external integrations and calls still require reachable services when used. Configure egress controls separately.
+
+These profiles provide single-server deployments. They do not provision infrastructure, migrate existing organizations, provide automatic failover or include an external license authority.
+
 ### SAML single sign-on
 
 Business and Enterprise include SSO by default. Platform Admin can change this feature in Plans. SSO is inactive until the organization owner registers an identity provider. It applies to team access only.
@@ -234,9 +271,9 @@ Use the latest web SDK on customer sites. Reload already open pages after deploy
 
 ### Native mobile apps
 
-In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.11.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.11.0). Verify each file against SHA256SUMS. Both SDKs connect to https://cobrowser.ascentictechnologies.com. They are distributed separately from the offline server installer.
+In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.12.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.12.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
 
-**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.11.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
+**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.12.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
 
 ```kotlin
 val session = CoBrowser.start(this, rootView, "YOUR_APP_KEY")
