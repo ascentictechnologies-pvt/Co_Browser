@@ -1,4 +1,4 @@
-# CoBrowser v1.18.0 installer
+# CoBrowser v1.19.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Online setup requires internet access and a working trust store. See Offline installation for disconnected hosts. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.18.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.19.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.18.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.19.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.18.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.19.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.18.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.18.0/cobrowser-offline-v1.18.0.sh)
+Download [cobrowser-offline-v1.19.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.19.0/cobrowser-offline-v1.19.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.18.0.sh verify
-sudo bash cobrowser-offline-v1.18.0.sh fresh
+bash cobrowser-offline-v1.19.0.sh verify
+sudo bash cobrowser-offline-v1.19.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -271,7 +271,7 @@ Use a new server for each organization. The private-cloud profile runs on an exi
 
 **Private cloud**
 
-Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.18.0/install.sh), verify its checksum and run this on the provisioned VM.
+Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.19.0/install.sh), verify its checksum and run this on the provisioned VM.
 
 ```bash
 sudo bash install.sh private-cloud
@@ -282,8 +282,8 @@ sudo bash install.sh private-cloud
 Transfer the offline installer and checksums to the server after installing prerequisites. Use the same file with `private-cloud` for a disconnected VM.
 
 ```bash
-bash cobrowser-offline-v1.18.0.sh verify
-sudo bash cobrowser-offline-v1.18.0.sh on-premises
+bash cobrowser-offline-v1.19.0.sh verify
+sudo bash cobrowser-offline-v1.19.0.sh on-premises
 ```
 
 **Activate and verify**
@@ -322,9 +322,9 @@ Use the latest web SDK on customer sites. Reload already open pages after deploy
 
 ### Native mobile apps
 
-In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.18.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.18.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
+In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.19.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.19.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
 
-**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.18.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
+**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.19.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
 
 ```kotlin
 val session = CoBrowser.start(this, rootView, "YOUR_APP_KEY")
@@ -344,6 +344,16 @@ Use the main thread and start once per screen. Supply your own view references. 
 
 The agent sees a simplified layout of up to 120 visible elements, refreshed about once a second. SDKs send geometry, element categories and explicitly supplied labels. Use static public labels only. Never pass live values, names or secrets. Mask sensitive containers including their geometry-dependent content. The outer masked rectangle remains visible. Test your screens before rollout. No screenshot, native text extraction, remote input, audio, video, chat, recording or automatic Compose or SwiftUI semantics are included. App keys identify an organization and can be extracted from installed apps. They do not attest device identity or grant agent access.
 
+### Stripe settings
+
+Open **Platform Admin → Stripe settings**. The active environment and account are shown above the saved profiles. Only Platform Admin can read or change these settings. The first saved change takes precedence over installer settings, including after restart. Protect the database and back up the original CB_MAIL_KEY securely and separately. Restoring one without the other can prevent access to encrypted profiles.
+
+1. Copy the webhook endpoint into the matching Stripe environment. Configure the events below. Use different signing secrets and API keys for test and live.
+2. Select **Test settings** for a test installation. Supply a test secret key, signing secret and two distinct recurring Starter and Team fallback price IDs. Explicit plan links in Plans & pricing take precedence. Keep catalog prices within the same Stripe environment.
+3. Select **Live settings** on the production installation. Enter the live secret key, signing secret, account ID, portal configuration ID and approved tax treatment. Leave secret fields blank only to reuse saved values for that profile.
+4. **Verify and save profile** checks Stripe API access and stores a draft. It does not switch the active configuration. Verify the webhook signing secret separately by checking delivery of a signed event after activation. To apply changes, select **Enable test checkout** or type ENABLE and select **Enable live payments**. Live activation checks the enabled linked paid prices. A saved draft can differ from the active profile until activated.
+5. **Pause checkout** blocks new sessions. **Disable processing** requires DISABLE and stops incoming payment processing. These actions do not cancel existing subscriptions. To resume, activate the appropriate profile. Review Operator activity and replay missed events. Settings apply to new requests without a server restart.
+
 ### Production billing
 
 Upgrades leave online payments disabled unless configured. Keep trial and production databases separate. The first successful checkout session binds the database to test or to one live Stripe account. Legacy Stripe customer links bind to test during migration. Stop if the wrong account or environment is bound. Reconcile existing customer records before any data migration.
@@ -351,7 +361,7 @@ Upgrades leave online payments disabled unless configured. Keep trial and produc
 1. Validate prices, currencies, tax treatment, cancellation terms, refunds and customer notices with your finance owner. Test Checkout and the portal with Stripe test credentials on a separate installation. Use the billing action in test mode and supply two distinct Starter and Team test prices. Leave the production server disabled until approved.
 2. Set up a dedicated Stripe account with charges enabled. Configure the [customer portal](https://docs.stripe.com/customer-management/configure-portal) with invoice history, payment method updates and cancellations. Choose cancellation timing. For optional plan changes, allow only price changes with immediate invoicing (always_invoice) and list only enabled catalog prices. Remove retired prices from the portal before archiving plans.
 3. Create an HTTPS webhook at `https://cobrowser.ascentictechnologies.com/v1/webhooks/stripe` (substitute your host) using API version 2025-04-30.basil. Subscribe to customer.subscription.created, customer.subscription.updated, customer.subscription.deleted, invoice.paid, invoice.payment_failed and invoice.payment_action_required. Configure [Stripe retries](https://docs.stripe.com/billing/revenue-recovery/smart-retries), failed-payment emails and receipts in Stripe. Monitor delivery errors and replay missed events.
-4. Run `sudo bash /opt/cobrowser-managed/manage billing` on managed Linux or run the verified v1.18.0 installer with the billing argument. Choose live and **paused** initially. Enter keys privately. Protect runtime files, state and backups as secrets. The action restarts CoBrowser. For manual configuration set CB_STRIPE_MODE=live, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, STRIPE_ACCOUNT_ID, STRIPE_PORTAL_CONFIG, CB_STRIPE_CHECKOUT=paused and CB_STRIPE_TAX=automatic or manual. Automatic uses Stripe Tax and requires merchant setup. Manual adds no tax rates. Verify final invoice totals before launch.
-5. In Platform Admin → Plans set each approved price, currency, period and Stripe recurring price ID. Use a single licensed flat price per subscription. Linked live pricing is fixed. Create a new plan for a different price. Check Stripe prices in Platform Admin and resolve any account, portal or price errors. Rerun billing and type ENABLE only with approval for real charges. Pausing blocks new Checkout sessions. Existing links, portal changes, renewals and webhooks continue. Disabling turns off webhook processing too. Neither setting cancels Stripe subscriptions.
+4. Use Stripe settings above to save the live profile. Automatic tax requires Stripe Tax setup. Manual adds no tax rates. Verify invoice totals before launch. The installer billing command remains available for initial configuration before settings are saved in Platform Admin.
+5. In Plans & pricing set each approved price, currency, period and Stripe recurring price ID. Use a single licensed flat price per subscription. Create a new plan for different linked pricing. Activate only after financial review. Existing checkout links, portal changes and renewals continue while checkout is paused.
 6. Confirm a separately authorized payment, renewal, failure, recovery, prorated change, invoice download and cancellation before broad rollout. Owners use Billing to refresh or open Stripe. Live access requires an active subscription, matching customer, plan and quantity, a paid latest invoice and a future period end. Refunds and disputes require staff review in the [Stripe Dashboard](https://docs.stripe.com/refunds). Decide separately whether to cancel the subscription. Reconcile gross invoice exports by ID and currency against Stripe payments, taxes, credits, refunds, disputes, fees and payouts. CoBrowser does not automate net settlement or refund accounting.
 
