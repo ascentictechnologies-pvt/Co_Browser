@@ -1,0 +1,5 @@
+CoBrowser v1.18.0 adds opt-in live Stripe subscriptions, recurring price and merchant checks, hosted checkout, portal management, optional automatic tax and payment failure synchronization.
+
+Billing stays disabled on unconfigured upgrades. Back up before migration. Existing Stripe customer links bind the database to test mode. Use separate test and production databases. Gateway tests use a local simulator. Merchant activation, live verification, recovery emails, retries and financial review remain operator tasks. Refunds are managed in Stripe. See [production billing setup](https://github.com/ascentictechnologies-pvt/Co_Browser#production-billing).
+
+Existing managed Linux servers can run `sudo bash /opt/cobrowser-managed/manage update`. For offline upgrades compare cobrowser-offline-v1.18.0.sh against SHA256SUMS, run `bash cobrowser-offline-v1.18.0.sh verify` and then `sudo bash cobrowser-offline-v1.18.0.sh update`. Use fresh for new installations. Omit sudo on macOS. Windows requires provisioned WSL 2. Install the host prerequisites from the README before disconnecting.
