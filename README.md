@@ -1,4 +1,4 @@
-# CoBrowser v1.21.0 installer
+# CoBrowser v1.22.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Internet access and a working trust store are required. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.21.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.22.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.21.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.22.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.21.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.22.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.21.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.21.0/cobrowser-offline-v1.21.0.sh)
+Download [cobrowser-offline-v1.22.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.22.0/cobrowser-offline-v1.22.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.21.0.sh verify
-sudo bash cobrowser-offline-v1.21.0.sh fresh
+bash cobrowser-offline-v1.22.0.sh verify
+sudo bash cobrowser-offline-v1.22.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -72,7 +72,7 @@ Run `sudo bash /opt/cobrowser-managed/manage` on Linux or WSL, or `bash ~/.cobro
 | Update | Checks the latest stable release, prompts before upgrade, backs up an active managed installation and verifies the new package before stopping. |
 | Repair | Downloads and reinstalls the current managed version, preserving state. |
 | Status | Prints the report and checks HTTPS readiness and SDK bytes. |
-| Backup | Saves a database dump, installation state and TLS material in a private backup directory. |
+| Backup | Creates an encrypted manual archive. Use backups to list files, schedule to enable daily copies and rehearse to test a restore. |
 | Restart / Stop | Restarts the stack or stops it until restart or the next boot or login. |
 | Admin | Replaces the single admin account and restarts the stack. Use only for recovery. |
 | SMTP / Certificate / Registration | Updates installation settings and restarts services. |
@@ -271,7 +271,7 @@ Use a new server for each organization. The private-cloud profile runs on an exi
 
 **Private cloud**
 
-Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.21.0/install.sh), verify its checksum and run this on the provisioned VM.
+Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.22.0/install.sh), verify its checksum and run this on the provisioned VM.
 
 ```bash
 sudo bash install.sh private-cloud
@@ -282,8 +282,8 @@ sudo bash install.sh private-cloud
 Transfer the offline installer and checksums to the server after installing prerequisites. Use the same file with `private-cloud` for a disconnected VM.
 
 ```bash
-bash cobrowser-offline-v1.21.0.sh verify
-sudo bash cobrowser-offline-v1.21.0.sh on-premises
+bash cobrowser-offline-v1.22.0.sh verify
+sudo bash cobrowser-offline-v1.22.0.sh on-premises
 ```
 
 **Activate and verify**
@@ -322,9 +322,9 @@ Use the latest web SDK on customer sites. Reload already open pages after deploy
 
 ### Native mobile apps
 
-In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.21.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.21.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
+In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.22.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.22.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
 
-**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.21.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
+**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.22.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
 
 ```kotlin
 val session = CoBrowser.start(this, rootView, "YOUR_APP_KEY")
@@ -380,4 +380,16 @@ Configure SMTP in Platform Admin → Email settings. Submit a test and confirm i
 On the sign-in screen open Forgot password or tenant ID. Enter your registered address for tenant IDs (up to 25 enabled memberships) or a single-use 20-minute reset link. Resetting the shared password invalidates previous membership credentials across workspaces. Organization SSO requirements still apply. For pending signup, enter the original slug and address to replace the 24-hour verification link while registration is open. Requests give a neutral response and are limited per IP and address. The in-memory queue can lose unsent requests during restart. Retry after two minutes.
 
 Owners can open Getting started to check website verification, invite teammates, cancel or replace invitations, and check for a consented site session. Test the installed snippet and masking on each real site before onboarding customers.
+
+### Backup and recovery
+
+Use the installed manager as root on Linux. On macOS use bash ~/.cobrowser/manage as the installing user. Allow space for the dump, private temporary files, encrypted archives, the restored cluster and the old cluster. Protect the server volume with disk encryption. Only restore archives you trust.
+
+1. Run `sudo bash /opt/cobrowser-managed/manage backup`. Save **recovery.key** separately in a protected, offline secret store before relying on the backup. Never paste the key into chat, logs or tickets. Loss of this key makes recovery impossible. A local archive and key on the same disk cannot recover from loss of the host.
+2. Run `sudo bash /opt/cobrowser-managed/manage schedule`. Defaults are 02:15 server time and 14 daily copies. Linux uses a persistent systemd timer. macOS uses a login LaunchAgent. Choose local storage or the absolute mount point of a dedicated private volume. External copies have independent retention. A disconnected mount fails the copy. Use `daily` to run immediately and `unschedule` to disable. Local pruning applies to daily archives only and runs after a successful copy. Manual and safety copies require operator cleanup.
+3. Run `sudo bash /opt/cobrowser-managed/manage backups` to list archive names and byte counts. In Platform Admin → System health, refresh to see the last successful backup and rehearsal, configured schedule and failed or overdue runs. Check `journalctl -u cobrowser-managed-backup.service` on Linux. Scheduling conflicts with maintenance can skip a run. Check free space and alert on missed backups externally.
+4. Run `sudo bash /opt/cobrowser-managed/manage rehearse ARCHIVE.cbr` with a listed filename. The manager authenticates the archive, restores to a temporary socket-only PostgreSQL cluster, checks the scope secret, unscoped tenant access, reporting and schema, then removes the test cluster. Repeat after deployment and at least monthly. Record duration and independently verify representative customer data. A daily schedule can lose a day of changes or more if a run fails.
+5. For server loss, prepare a working installation with the same CoBrowser version, host, profile and PostgreSQL major version. Dedicated installations require the original tenant ID. Use the same recovery key on the replacement host before creating local archives there. Copy the trusted archive to the installation recovery directory (0700 directory, 0600 files, owned by the installing account). Preserve any existing key separately. Recreate external Nginx, certificates, DNS, service settings and mounted storage. Run a rehearsal first.
+6. For a planned recovery, block customer traffic and outbound notifications, stop new writes and review the recovery point. The managed server must be running for a safety backup. Run `sudo bash /opt/cobrowser-managed/manage restore ARCHIVE.cbr`. After validation type RESTORE followed by a space and the exact filename. This restores PostgreSQL, tenant scope and mail encryption keys. It keeps current host configuration, rotates signing keys and ends sessions. It does not replace host files from archive contents. Database-backed settings and queued jobs revert to the snapshot. Review pending messages, Stripe state, webhooks, customer deletions and operator access before reopening.
+7. If activation fails the manager attempts to put the previous cluster and settings back. Keep the safety archive and before-restore directory until sign-in, tenant isolation, SDK, email and health checks pass. A power loss during cutover requires manual intervention. Preserve both clusters and restore matching state before restarting. Redis, external logs and shared Nginx files are outside the archive. Older pre-upgrade dumps under backups are unencrypted and require separate protection and the matching older recovery procedure.
 
