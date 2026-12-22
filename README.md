@@ -1,4 +1,4 @@
-# CoBrowser v1.23.0 installer
+# CoBrowser v1.24.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Internet access and a working trust store are required. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.23.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.24.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.23.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.24.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.23.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.24.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.23.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.23.0/cobrowser-offline-v1.23.0.sh)
+Download [cobrowser-offline-v1.24.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.24.0/cobrowser-offline-v1.24.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.23.0.sh verify
-sudo bash cobrowser-offline-v1.23.0.sh fresh
+bash cobrowser-offline-v1.24.0.sh verify
+sudo bash cobrowser-offline-v1.24.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -271,7 +271,7 @@ Use a new server for each organization. The private-cloud profile runs on an exi
 
 **Private cloud**
 
-Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.23.0/install.sh), verify its checksum and run this on the provisioned VM.
+Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.24.0/install.sh), verify its checksum and run this on the provisioned VM.
 
 ```bash
 sudo bash install.sh private-cloud
@@ -282,8 +282,8 @@ sudo bash install.sh private-cloud
 Transfer the offline installer and checksums to the server after installing prerequisites. Use the same file with `private-cloud` for a disconnected VM.
 
 ```bash
-bash cobrowser-offline-v1.23.0.sh verify
-sudo bash cobrowser-offline-v1.23.0.sh on-premises
+bash cobrowser-offline-v1.24.0.sh verify
+sudo bash cobrowser-offline-v1.24.0.sh on-premises
 ```
 
 **Activate and verify**
@@ -322,9 +322,9 @@ Use the latest web SDK on customer sites. Reload already open pages after deploy
 
 ### Native mobile apps
 
-In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.23.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.23.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
+In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.24.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.24.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
 
-**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.23.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
+**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.24.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
 
 ```kotlin
 val session = CoBrowser.start(this, rootView, "YOUR_APP_KEY")
@@ -402,4 +402,14 @@ The monitor checks the supervisor, PostgreSQL, Redis, local HTTPS with the confi
 Two consecutive failing samples open an incident. The next successful sample resolves it. Events are logged locally and batched for the current Platform Admin through saved SMTP settings. Open incidents repeat hourly. Failed mail attempts retry after five minutes. Event history and the pending queue are each limited to 100 transitions. If PostgreSQL is unavailable, messages wait for access to the administrator and mail settings. SMTP acceptance does not confirm inbox receipt.
 
 Platform Admin clients can request `GET /v1/platform/infrastructure` or read `launch.infrastructure` in reports. The response has available and stale flags plus status when available. Status includes at, checks, metrics, failures, active, events, pending and delivery timestamps. Timestamps are Unix seconds. Samples older than four minutes are stale. No new console screens are required for the CLI or API. The watcher runs outside the API but on the same machine. Arrange an independent external uptime check for host, public DNS and network outages.
+
+### External monitoring
+
+Run the probe on a separate network with Python 3.9+ and curl. Copy `external_monitor.py` from the verified application archive to the monitoring host. For example, run `python3 -I external_monitor.py cobrowser.ascentictechnologies.com`. It needs no application credentials and makes only unauthenticated HTTPS GET requests.
+
+The [availability workflow](https://github.com/ascentictechnologies-pvt/Co_Browser/actions/workflows/external-monitor.yml) targets the hosted CoBrowser domain. For your own installation, copy the script to your monitoring repository root, put the source template `infra/external-monitor.yml` in `.github/workflows/`, and replace the hostname. Alternatively run the probe from an existing scheduler that alerts on exit code 1.
+
+The workflow requests a check every five minutes and supports manual runs. It checks TLS, health, readiness, console, customer demo and SDK. Three unsuccessful samples separated by 15 seconds fail the job. Enable Actions email notifications for the scheduling account and verify the inbox independently. A failed run is the alert. The next successful run shows recovery. GitHub controls scheduling and notification delivery. Watch for missed runs and disabled schedules. Public workflow logs expose the hostname, check results and outage times.
+
+During an incident, check the domain from another network. If reachable, inspect the managed service, Nginx, PostgreSQL and Redis with the local monitoring commands above. Check the runner log for a checkout or probe error before treating a failed workflow as a server outage. No probe restarts services.
 

@@ -1,0 +1,25 @@
+name: CoBrowser external availability
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cobrowser-availability
+  cancel-in-progress: false
+jobs:
+  availability:
+    name: Public HTTPS outage check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check CoBrowser from outside the server
+        run: python3 -I external_monitor.py cobrowser.ascentictechnologies.com
+      - name: Report outage
+        if: failure()
+        run: |
+          echo "::error::CoBrowser availability check failed. Inspect the probe results and check DNS, TLS, network and host health."
