@@ -1,4 +1,4 @@
-# CoBrowser v1.25.0 installer
+# CoBrowser v1.26.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Internet access and a working trust store are required. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.25.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.26.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.25.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.26.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.25.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.26.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.25.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.25.0/cobrowser-offline-v1.25.0.sh)
+Download [cobrowser-offline-v1.26.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.26.0/cobrowser-offline-v1.26.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.25.0.sh verify
-sudo bash cobrowser-offline-v1.25.0.sh fresh
+bash cobrowser-offline-v1.26.0.sh verify
+sudo bash cobrowser-offline-v1.26.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -271,7 +271,7 @@ Use a new server for each organization. The private-cloud profile runs on an exi
 
 **Private cloud**
 
-Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.25.0/install.sh), verify its checksum and run this on the provisioned VM.
+Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.26.0/install.sh), verify its checksum and run this on the provisioned VM.
 
 ```bash
 sudo bash install.sh private-cloud
@@ -282,8 +282,8 @@ sudo bash install.sh private-cloud
 Transfer the offline installer and checksums to the server after installing prerequisites. Use the same file with `private-cloud` for a disconnected VM.
 
 ```bash
-bash cobrowser-offline-v1.25.0.sh verify
-sudo bash cobrowser-offline-v1.25.0.sh on-premises
+bash cobrowser-offline-v1.26.0.sh verify
+sudo bash cobrowser-offline-v1.26.0.sh on-premises
 ```
 
 **Activate and verify**
@@ -322,9 +322,9 @@ Use the latest web SDK on customer sites. Reload already open pages after deploy
 
 ### Native mobile apps
 
-In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.25.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.25.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
+In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.26.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.26.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
 
-**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.25.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
+**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.26.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
 
 ```kotlin
 val session = CoBrowser.start(this, rootView, "YOUR_APP_KEY")
@@ -392,6 +392,18 @@ Use the installed manager as root on Linux. On macOS use bash ~/.cobrowser/manag
 5. For server loss, prepare a working installation with the same CoBrowser version, host, profile and PostgreSQL major version. Dedicated installations require the original tenant ID. Use the same recovery key on the replacement host before creating local archives there. Copy the trusted archive to the installation recovery directory (0700 directory, 0600 files, owned by the installing account). Preserve any existing key separately. Recreate external Nginx, certificates, DNS, service settings and mounted storage. Run a rehearsal first.
 6. For a planned recovery, block customer traffic and outbound notifications, stop new writes and review the recovery point. The managed server must be running for a safety backup. Run `sudo bash /opt/cobrowser-managed/manage restore ARCHIVE.cbr`. After validation type RESTORE followed by a space and the exact filename. This restores PostgreSQL, tenant scope and mail encryption keys. It keeps current host configuration, rotates signing keys and ends sessions. It does not replace host files from archive contents. Database-backed settings and queued jobs revert to the snapshot. Review pending messages, Stripe state, webhooks, customer deletions and operator access before reopening.
 7. If activation fails the manager attempts to put the previous cluster and settings back. Keep the safety archive and before-restore directory until sign-in, tenant isolation, SDK, email and health checks pass. A power loss during cutover requires manual intervention. Preserve both clusters and restore matching state before restarting. Redis, external logs and shared Nginx files are outside the archive. Older pre-upgrade dumps under backups are unencrypted and require separate protection and the matching older recovery procedure.
+
+### Session capacity
+
+Open Platform Admin → Operations → System health and press Refresh. A limit of 0 observes usage without adding a global restriction. The maximum applies to all organizations sharing the database. Set the warning percentage for a dashboard warning, then save. Changes are audited. If another admin saved first, refresh and review their changes before retrying.
+
+A slot is reserved from pairing through consent, active sharing and reconnection. Ended and expired sessions free the slot. At the limit, a new claim receives HTTP 409 with code `platform_capacity`. Retry the same PIN before it expires. Reducing the cap preserves ongoing sessions. Each organization's existing subscription checks still apply. Waiting PINs, viewer count, recording size and audio or video traffic are separate from this limit.
+
+The platform samples reserved slots each minute, retaining seven days of anonymous counts. Inspect sample freshness, peak and P95 alongside local CPU, memory, disk, database and network telemetry. Minute samples can miss spikes. Recording storage is the allocated database size including indexes. Request latency covers the most recent 4,096 completed /v1 requests within a minute on the responding instance. Frame counters and outgoing payload bytes reset at process restart and exclude protocol overhead. These figures are available to Platform Admin through GET /v1/platform/capacity.
+
+Before imposing a limit, measure representative busy periods and test a comparable isolated deployment with the expected recording, participant and network mix. Leave headroom below the first sustained bottleneck. Roll back a restrictive setting by saving 0. Avoid running benchmarks against a customer installation.
+
+From a source checkout with local test prerequisites, run `bash infra/capacity.sh` for 100, 500 and 1,000 rooms or `CB_ROUNDS=10 CB_FRAME_BYTES=4096 bash infra/capacity.sh 100 250` for a custom profile. See .local/capacity.*/summary.txt. Each room uses two SignalR connections and sends a snapshot followed by deltas. The test checks complete delivery and P95 below 300 ms. Synthetic rooms use a seeded tenant, two loopback replicas and 32 parallel publishers. Results exclude real browser rendering, signup, media and recording workloads.
 
 ### Infrastructure monitoring
 
