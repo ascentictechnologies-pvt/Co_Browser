@@ -407,9 +407,21 @@ Platform Admin clients can request `GET /v1/platform/infrastructure` or read `la
 
 Run the probe on a separate network with Python 3.9+ and curl. Copy `external_monitor.py` from the verified application archive to the monitoring host. For example, run `python3 -I external_monitor.py cobrowser.ascentictechnologies.com`. It needs no application credentials and makes only unauthenticated HTTPS GET requests.
 
-The [availability workflow](https://github.com/ascentictechnologies-pvt/Co_Browser/actions/workflows/external-monitor.yml) targets the hosted CoBrowser domain. For your own installation, copy the script to your monitoring repository root, put the source template `infra/external-monitor.yml` in `.github/workflows/`, and replace the hostname. Alternatively run the probe from an existing scheduler that alerts on exit code 1.
+### Private SMTP monitoring
 
-The workflow requests a check every five minutes and supports manual runs. It checks TLS, health, readiness, console, customer demo and SDK. Three unsuccessful samples separated by 15 seconds fail the job. Enable Actions email notifications for the scheduling account and verify the inbox independently. A failed run is the alert. The next successful run shows recovery. GitHub controls scheduling and notification delivery. Watch for missed runs and disabled schedules. Public workflow logs expose the hostname, check results and outage times.
+The hosted GitHub probe is disabled. Run the companion on a separate Linux systemd host with Python 3.9+, curl, CA certificates, a public DNS resolver and access to an independent SMTP service. Choose a host outside the application network and power supply. The monitor needs no access to the application database.
+
+Download cobrowser-private-monitor-v1.24.0.tar.gz and its .sha256 file from the v1.24.0 release. In a new directory run these commands.
+
+```sh
+sha256sum -c cobrowser-private-monitor-v1.24.0.tar.gz.sha256
+tar xzf cobrowser-private-monitor-v1.24.0.tar.gz
+sudo bash install.sh
+```
+
+Enter the public DNS name, SMTP host, port (465 for implicit TLS or 587 for STARTTLS), username, password, sender and recipient. Credentials are stored locally in a root-only file under /var/lib/cobrowser-external. Confirm the test email arrived before enabling the timer.
+
+The timer checks every five minutes. Three failed samples 15 seconds apart trigger an outage email. While down, hourly reminders follow. Recovery sends a separate message. Pending messages retry on the next tick, retaining the latest 20 events. Inspect failures with `sudo journalctl -u cobrowser-external.service`. Stop the timer with `sudo systemctl disable --now cobrowser-external.timer`. A failed monitor host or unavailable SMTP provider can delay alerts.
 
 During an incident, check the domain from another network. If reachable, inspect the managed service, Nginx, PostgreSQL and Redis with the local monitoring commands above. Check the runner log for a checkout or probe error before treating a failed workflow as a server outage. No probe restarts services.
 
