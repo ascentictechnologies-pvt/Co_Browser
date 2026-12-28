@@ -1,4 +1,4 @@
-# CoBrowser v1.29.0 installer
+# CoBrowser v1.30.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Internet access and a working trust store are required. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.29.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.30.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.29.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.30.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.29.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.30.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.29.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.29.0/cobrowser-offline-v1.29.0.sh)
+Download [cobrowser-offline-v1.30.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.30.0/cobrowser-offline-v1.30.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.29.0.sh verify
-sudo bash cobrowser-offline-v1.29.0.sh fresh
+bash cobrowser-offline-v1.30.0.sh verify
+sudo bash cobrowser-offline-v1.30.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -271,7 +271,7 @@ Use a new server for each organization. The private-cloud profile runs on an exi
 
 **Private cloud**
 
-Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.29.0/install.sh), verify its checksum and run this on the provisioned VM.
+Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.30.0/install.sh), verify its checksum and run this on the provisioned VM.
 
 ```bash
 sudo bash install.sh private-cloud
@@ -282,8 +282,8 @@ sudo bash install.sh private-cloud
 Transfer the offline installer and checksums to the server after installing prerequisites. Use the same file with `private-cloud` for a disconnected VM.
 
 ```bash
-bash cobrowser-offline-v1.29.0.sh verify
-sudo bash cobrowser-offline-v1.29.0.sh on-premises
+bash cobrowser-offline-v1.30.0.sh verify
+sudo bash cobrowser-offline-v1.30.0.sh on-premises
 ```
 
 **Activate and verify**
@@ -322,9 +322,9 @@ Use the latest web SDK on customer sites. Reload already open pages after deploy
 
 ### Native mobile apps
 
-In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.29.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.29.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
+In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.30.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.30.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
 
-**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.29.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
+**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.30.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
 
 ```kotlin
 val session = CoBrowser.start(this, rootView, "YOUR_APP_KEY")
@@ -448,6 +448,19 @@ Enter the public DNS name, SMTP host, port (465 for implicit TLS or 587 for STAR
 The timer checks every five minutes. Three failed samples 15 seconds apart trigger an outage email. While down, hourly reminders follow. Recovery sends a separate message. Pending messages retry on the next tick, retaining the latest 20 events. Inspect failures with `sudo journalctl -u cobrowser-external.service`. Stop the timer with `sudo systemctl disable --now cobrowser-external.timer`. A failed monitor host or unavailable SMTP provider can delay alerts.
 
 During an incident, check the domain from another network. If reachable, inspect the managed service, Nginx, PostgreSQL and Redis with the local monitoring commands above. Check the runner log for a checkout or probe error before treating a failed workflow as a server outage. No probe restarts services.
+
+### Privacy and data governance
+
+**Workspace owner → Company profile** provides correction, a JSON copy of the verified company profile, request and consent history, withdrawal of both offer channels and confirmed clearing of company and contact details. Type ERASE only when ready. This operation leaves the owner login email and workspace intact. Refresh before acting on a revision conflict. Treat downloaded files as sensitive.
+
+**Platform Admin → Customer directory → Privacy requests** lists tenant IDs, request references, categories and timestamps. Owners can file access, correction, erasure, restriction, portability or objection requests. One open request per category is allowed per workspace. The database records each transition in tenant audit history. No free-form identity documents are stored in cases.
+
+1. Assign an operator to check the queue daily. Start review, verify identity and determine the scope through an approved private channel. Track applicable deadlines in your operations system. Provide an alternate contact for locked accounts and visitors through the customer's privacy notice.
+2. Inventory affected systems including user accounts, recordings, support, integration destinations, sales exports and backups. Stop affected downstream use where required. Check current marketing preferences before each campaign. Purge obsolete copies. Service mail is separate.
+3. Complete or decline the request after evaluating applicable retention obligations and holds. Deliver the result and any explanation privately. Only then mark the case fulfilled or declined. Neither status initiates deletion, restricts processing or sends a notification.
+4. Record a retention owner and disposal schedule for each store. Review plan recording expiry and backup rotation. Profile clearing does not remove authentication, billing, support, audit, case records or prior backups. Before reopening after recovery, reapply withdrawals and erasures made since the recovery point and reconcile request status against independent records.
+
+Publish an approved notice and contact channel for each deployment. This release provides operational tools. Compliance decisions, retention periods and independent review remain with the operator.
 
 ### Hosted page security
 
