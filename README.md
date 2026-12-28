@@ -1,4 +1,4 @@
-# CoBrowser v1.27.0 installer
+# CoBrowser v1.28.0 installer
 
 Run one command in an interactive terminal. The launchers fetch a pinned application archive, verify SHA-256 and start the installation manager. Inspect the release files before granting administrator access. Internet access and a working trust store are required. The existing Linux v1.0.0 layout uses a different database, service and proxy. This installer refuses to overwrite it. Plan a separate, tested migration for legacy data.
 
@@ -7,7 +7,7 @@ Run one command in an interactive terminal. The launchers fetch a pinned applica
 Use a dedicated x64 or arm64 host running systemd. The installer targets Debian 12+, Ubuntu 22.04+ and recent Fedora releases with Python 3.9+ and PostgreSQL 14+ available. Start with Bash, curl and sudo, or omit sudo when already root.
 
 ```bash
-sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.27.0/install.sh)"
+sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.28.0/install.sh)"
 ```
 
 ### macOS
@@ -15,7 +15,7 @@ sudo bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browse
 Use a signed-in desktop account. Homebrew and the Apple command line tools may require interaction. The app runs as a launch agent while the user is signed in.
 
 ```bash
-bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.27.0/install.sh)"
+bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.28.0/install.sh)"
 ```
 
 ### Windows
@@ -23,12 +23,12 @@ bash -c "$(curl -fsSL https://github.com/ascentictechnologies-pvt/Co_Browser/rel
 Run PowerShell as Administrator on Windows 11 with WSL 2 support. This uses Ubuntu 24.04 and systemd inside WSL. It is not a Windows service. WSL may require virtualization, a reboot and running the command again. Use a reachable WSL address or mirrored networking. Verify Windows firewall settings, forwarding and WSL lifecycle before relying on unattended hosting.
 
 ```powershell
-Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.27.0/install.ps1)
+Invoke-Expression (Invoke-RestMethod https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.28.0/install.ps1)
 ```
 
 ### Offline installation
 
-Download [cobrowser-offline-v1.27.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.27.0/cobrowser-offline-v1.27.0.sh)
+Download [cobrowser-offline-v1.28.0.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.28.0/cobrowser-offline-v1.28.0.sh)
 and SHA256SUMS on a connected machine. Compare the file digest with the release
 before running it. Transfer the script to the target host. The application and
 manager are embedded. Prepare Python 3.9+, ASP.NET Core 10, PostgreSQL 14+ with
@@ -37,8 +37,8 @@ Linux requires systemd and useradd. macOS needs Homebrew. Windows needs an
 already provisioned systemd-enabled WSL 2 distribution. Run inside that distribution.
 
 ```bash
-bash cobrowser-offline-v1.27.0.sh verify
-sudo bash cobrowser-offline-v1.27.0.sh fresh
+bash cobrowser-offline-v1.28.0.sh verify
+sudo bash cobrowser-offline-v1.28.0.sh fresh
 ```
 
 Omit sudo on macOS. Use `update` for an active installation. Run the offline
@@ -271,7 +271,7 @@ Use a new server for each organization. The private-cloud profile runs on an exi
 
 **Private cloud**
 
-Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.27.0/install.sh), verify its checksum and run this on the provisioned VM.
+Download [install.sh](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/download/v1.28.0/install.sh), verify its checksum and run this on the provisioned VM.
 
 ```bash
 sudo bash install.sh private-cloud
@@ -282,8 +282,8 @@ sudo bash install.sh private-cloud
 Transfer the offline installer and checksums to the server after installing prerequisites. Use the same file with `private-cloud` for a disconnected VM.
 
 ```bash
-bash cobrowser-offline-v1.27.0.sh verify
-sudo bash cobrowser-offline-v1.27.0.sh on-premises
+bash cobrowser-offline-v1.28.0.sh verify
+sudo bash cobrowser-offline-v1.28.0.sh on-premises
 ```
 
 **Activate and verify**
@@ -322,9 +322,9 @@ Use the latest web SDK on customer sites. Reload already open pages after deploy
 
 ### Native mobile apps
 
-In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.27.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.27.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
+In Organization Admin open **Mobile SDKs** and choose **Enable mobile**. Business and Enterprise include this feature by default. Copy the public app key and download the SDK from the [v1.28.0 release](https://github.com/ascentictechnologies-pvt/Co_Browser/releases/tag/v1.28.0). Verify each file against SHA256SUMS. Both SDKs default to https://cobrowser.ascentictechnologies.com. For dedicated hosts use the generated code with the private origin from Mobile SDKs. They are distributed separately from the offline server installer.
 
-**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.27.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
+**Android Views** requires API 26 or later. Place the AAR in app/libs and add `implementation(files("libs/cobrowser-android-v1.28.0.aar"))` to the app dependencies. Import `com.ascentic.cobrowser.CoBrowser`. In the foreground activity’s support button handler use Kotlin like this.
 
 ```kotlin
 val session = CoBrowser.start(this, rootView, "YOUR_APP_KEY")
@@ -359,7 +359,9 @@ Open **Platform Admin → Stripe settings**. The active environment and account 
 1. Copy the webhook endpoint into the matching Stripe environment. Configure the events below. Use different signing secrets and API keys for test and live.
 2. Select **Test settings** for a test installation. Supply a test secret key, signing secret and two distinct recurring Starter and Team fallback price IDs. Explicit plan links in Plans & pricing take precedence. Keep catalog prices within the same Stripe environment.
 3. Select **Live settings** on the production installation. Enter the live secret key, signing secret, account ID, portal configuration ID and approved tax treatment. Leave secret fields blank only to reuse saved values for that profile.
-4. **Verify and save profile** checks Stripe API access and stores a draft. It does not switch the active configuration. Verify the webhook signing secret separately by checking delivery of a signed event after activation. To apply changes, select **Enable test checkout** or type ENABLE and select **Enable live payments**. Live activation checks the enabled linked paid prices. A saved draft can differ from the active profile until activated.
+4. **Verify and save profile** stores a draft. Enable test checkout only in a separate installation. For live mode run **Check saved live configuration**. This reads account, portal, webhook endpoints (first 100) and recurring prices without creating charges. Use the explicit Basil API version and events below.
+5. New live checkout starts paused on installation and upgrade until approved. Verify signed event delivery on a paused live installation and retain independently authorized lifecycle and financial evidence in your review system. The application records an operator attestation and ticket ID. It cannot prove settlement. Never enter keys or customer data in the ticket field.
+6. Review every eligible plan and tax configuration, confirm the checklist, enter the approval ticket (for example FIN-123), type ENABLE and choose **Enable live payments**. Activation repeats the checks. Any edited plan needs fresh approval for new checkout. Pause checkout and disable price switching in Stripe before changes. Existing subscriptions and previously issued Stripe links can remain active.
 5. **Pause checkout** blocks new sessions. **Disable processing** requires DISABLE and stops incoming payment processing. These actions do not cancel existing subscriptions. To resume, activate the appropriate profile. Review Operator activity and replay missed events. Settings apply to new requests without a server restart.
 
 ### Production billing

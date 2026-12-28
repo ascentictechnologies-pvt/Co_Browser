@@ -1,0 +1,3 @@
+CoBrowser v1.28.0 adds live Stripe configuration checks and commercial plan approval in Platform Admin. **New live checkout starts paused on upgrade until approved.** Review all eligible plan revisions, document signed delivery, lifecycle and finance approval and repeat checks before enabling payments. Existing subscriptions continue.
+
+Existing managed Linux servers can run `sudo bash /opt/cobrowser-managed/manage update`. For offline upgrades compare cobrowser-offline-v1.28.0.sh against SHA256SUMS, run `bash cobrowser-offline-v1.28.0.sh verify` and then `sudo bash cobrowser-offline-v1.28.0.sh update`. Use fresh for new installations. Omit sudo on macOS. Windows requires provisioned WSL 2. Install the host prerequisites from the README before disconnecting.
