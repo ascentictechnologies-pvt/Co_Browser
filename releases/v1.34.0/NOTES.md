@@ -1,0 +1,3 @@
+CoBrowser v1.34.0 adds sustained browser workloads with a disposable SSH-forwarded TURN relay, per-minute thresholds and repeated encrypted backups to the source test tools. The optional test relay is separate from the installed application. Existing production calling settings and admission limits remain unchanged.
+
+Existing managed Linux servers can run `sudo bash /opt/cobrowser-managed/manage update`. For offline upgrades compare cobrowser-offline-v1.34.0.sh against SHA256SUMS, run `bash cobrowser-offline-v1.34.0.sh verify` and then `sudo bash cobrowser-offline-v1.34.0.sh update`. Use fresh for new installations. Omit sudo on macOS. Windows requires provisioned WSL 2. Install the host prerequisites from the README before disconnecting.
