@@ -1,0 +1,3 @@
+CoBrowser v1.31.0 adds nested horizontal scrolling and stops sharing if page replacement removes the visitor controls. Use the stable SDK path or update pinned snippets for these improvements.
+
+Existing managed Linux servers can run `sudo bash /opt/cobrowser-managed/manage update`. For offline upgrades compare cobrowser-offline-v1.31.0.sh against SHA256SUMS, run `bash cobrowser-offline-v1.31.0.sh verify` and then `sudo bash cobrowser-offline-v1.31.0.sh update`. Use fresh for new installations. Omit sudo on macOS. Windows requires provisioned WSL 2. Install the host prerequisites from the README before disconnecting.
