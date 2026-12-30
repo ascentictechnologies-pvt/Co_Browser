@@ -1,0 +1,3 @@
+CoBrowser v1.36.0 adds optional dedicated coturn for managed Linux, dual UDP and TCP ICE credentials and independent public relay tests. Provision the coturn dependency and NAT forwards before enabling. Existing installations retain direct WebRTC until configured.
+
+Existing managed Linux servers can run `sudo bash /opt/cobrowser-managed/manage update`. For offline upgrades compare cobrowser-offline-v1.36.0.sh against SHA256SUMS, run `bash cobrowser-offline-v1.36.0.sh verify` and then `sudo bash cobrowser-offline-v1.36.0.sh update`. Use fresh for new installations. Omit sudo on macOS. Windows requires provisioned WSL 2. Install the host prerequisites from the README before disconnecting.
