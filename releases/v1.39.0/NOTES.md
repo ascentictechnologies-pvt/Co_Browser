@@ -1,0 +1,3 @@
+CoBrowser v1.39.0 adds backup, restore and monitoring checks to Platform Admin launch readiness. The export separates technical blockers from pending privacy, legal, operations and independent security decisions. No change to billing, signup or TURN activation.
+
+Existing managed Linux servers can run `sudo bash /opt/cobrowser-managed/manage update`. For offline upgrades compare cobrowser-offline-v1.39.0.sh against SHA256SUMS, run `bash cobrowser-offline-v1.39.0.sh verify` and then `sudo bash cobrowser-offline-v1.39.0.sh update`. Use fresh for new installations. Omit sudo on macOS. Windows requires provisioned WSL 2. Install the host prerequisites from the README before disconnecting.
