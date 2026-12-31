@@ -1,0 +1,3 @@
+CoBrowser v1.38.0 updates ws to 7.5.16, adds dependency advisory checks, tightens hosted browser permissions and verifies managed build evidence. Independent security review remains pending. Upgrading leaves TURN inactive on installations where it is disabled.
+
+Existing managed Linux servers can run `sudo bash /opt/cobrowser-managed/manage update`. For offline upgrades compare cobrowser-offline-v1.38.0.sh against SHA256SUMS, run `bash cobrowser-offline-v1.38.0.sh verify` and then `sudo bash cobrowser-offline-v1.38.0.sh update`. Use fresh for new installations. Omit sudo on macOS. Windows requires provisioned WSL 2. Install the host prerequisites from the README before disconnecting.
