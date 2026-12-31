@@ -1,0 +1,3 @@
+CoBrowser v1.37.0 extends isolated direct WebRTC endurance testing to eight rooms and 30 minutes with per-room latency checks. These are test harness limits. No production capacity cap is changed. The shared-host TURN profile is optional and remains inactive on upgrade.
+
+Existing managed Linux servers can run `sudo bash /opt/cobrowser-managed/manage update`. For offline upgrades compare cobrowser-offline-v1.37.0.sh against SHA256SUMS, run `bash cobrowser-offline-v1.37.0.sh verify` and then `sudo bash cobrowser-offline-v1.37.0.sh update`. Use fresh for new installations. Omit sudo on macOS. Windows requires provisioned WSL 2. Install the host prerequisites from the README before disconnecting.
