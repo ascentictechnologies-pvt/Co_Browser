@@ -1,0 +1,3 @@
+CoBrowser v1.43.0 adds optional Remember me, configurable idle sign-out, active devices, remote revocation, sign-out everywhere and a session-aware dashboard link. Finish support sessions before upgrading. Existing users must sign in again. Billing, registration and TURN settings are preserved.
+
+Existing managed Linux servers can run `sudo bash /opt/cobrowser-managed/manage update`. For offline upgrades compare cobrowser-offline-v1.43.0.sh against SHA256SUMS, run `bash cobrowser-offline-v1.43.0.sh verify` and then `sudo bash cobrowser-offline-v1.43.0.sh update`. Use fresh for new installations. Omit sudo on macOS. Windows requires provisioned WSL 2. Install the host prerequisites from the README before disconnecting.
